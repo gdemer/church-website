@@ -1,0 +1,107 @@
+/* Τα χρώματα αλλάζουν από το content.json (ενότητα "theme") */
+:root {
+  --paper: #fbf1dc;
+  --page: #f1e2c0;
+  --title: #7c2019;
+  --ink: #241a12;
+  --gold: #c9a354;
+  --gold-light: #ecd593;
+  --gold-dark: #5e4516;
+  --red: #8f2a27;
+  --blue: #2f5378;
+  --lilac: #8d95bd;
+  --font: "EB Garamond", "Palatino Linotype", "Times New Roman", serif;
+  --b: 80px;          /* πάχος πλαισίου - το υπολογίζει η JS */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  padding: clamp(6px, 2vw, 32px);
+}
+
+.sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(10px, 4vw, 44px);
+  background: radial-gradient(ellipse at center, var(--paper) 55%, var(--page));
+  box-shadow: 0 8px 30px rgb(60 40 10 / .25);
+  container-type: inline-size;
+}
+
+.frame { position: relative; padding: var(--b); }
+
+#border {
+  position: absolute;
+  overflow: visible;      /* για τα κρινάκια έξω από τις γωνίες */
+  pointer-events: none;
+}
+
+.inner { position: relative; }
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 2px solid var(--gold);
+}
+
+.text {
+  text-align: center;
+  padding: clamp(14px, 5cqi, 46px) clamp(4px, 2cqi, 20px);
+}
+
+h1 {
+  color: var(--title);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 4cqi, 2.3rem);
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+.tone {
+  color: var(--title);
+  font-size: clamp(1.1rem, 4cqi, 2.1rem);
+  margin-bottom: .4em;
+}
+
+.hymn p {
+  font-size: clamp(1rem, 3.1cqi, 1.75rem);
+  line-height: 1.6;
+  margin-bottom: .15em;
+}
+
+.hymn span { display: block; }
+
+.hymn .cap {
+  display: inline;
+  color: var(--title);
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.ornament {
+  display: block;
+  width: min(60%, 280px);
+  margin: clamp(10px, 2.5cqi, 24px) auto;
+}
+
+.loader {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 16px;
+  text-align: center;
+  background: var(--paper);
+  border: 2px solid var(--gold);
+}
+.loader input { margin-top: 10px; }
+.error { color: var(--red); }
+
+@media print {
+  body { padding: 0; background: none; }
+  .sheet { box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

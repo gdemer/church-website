@@ -30,6 +30,7 @@ async function loadChurchData() {
     console.log("Δεδομένα ναού φορτώθηκαν:", data);
 
     // Μόλις έχουμε τα δεδομένα, τα περνάμε στις functions που χτίζουν το HTML
+    renderPoster(data.announcements); // η αφίσα των Ανακοινώσεων
     renderSchedule(data.schedule);
     renderGallery(data.gallery);
     renderNews(data.news);
@@ -38,6 +39,8 @@ async function loadChurchData() {
     // Αν κάτι πάει στραβά (λείπει το αρχείο, κακή σύνταξη JSON, κλπ.),
     // καταλήγουμε εδώ αντί να "σπάσει" σιωπηλά η σελίδα.
     console.error("Σφάλμα κατά τη φόρτωση δεδομένων:", error);
+    document.getElementById("days-container").textContent =
+      "Σφάλμα: δεν ήταν δυνατή η φόρτωση του προγράμματος.";
   }
 }
 
@@ -470,11 +473,18 @@ async function loadCalendar() {
     }
     const saints = await response.json();
 
-    // ΝΕΑ σύνταξη: saints[key] αντί για saints.key -- λέγεται "bracket notation".
-    // Χρειάζεται όταν το "όνομα πεδίου" είναι ΜΕΤΑΒΛΗΤΗ (το key), όχι σταθερό
-    // κείμενο -- το saints.key θα έψαχνε κυριολεκτικά για πεδίο ονόματι "key"!
+    // Κινητές εορτές (με βάση το Πάσχα): το κλειδί τους έχει ΚΑΙ το έτος,
+    // π.χ. "2027-05-02". Το αρχείο είναι προαιρετικό: αν λείπει ή έχει λάθος,
+    // κρατάμε ένα άδειο object και δείχνουμε μόνο τις σταθερές εορτές.
+    const movable = await fetch("data/movable.json")
+      .then((res) => (res.ok ? res.json() : {}))
+      .catch(() => ({}));
+
+    // Πρώτα η κινητή εορτή της ημέρας, αλλιώς η σταθερή, αλλιώς το μήνυμα
     feastElement.textContent =
-      saints[key] || "Δεν υπάρχει καταχωρημένη εορτή για σήμερα";
+      movable[`${year}-${key}`] ||
+      saints[key] ||
+      "Δεν υπάρχει καταχωρημένη εορτή για σήμερα";
   } catch (error) {
     feastElement.textContent = "Δεν φορτώθηκε το εορτολόγιο";
     console.error("Σφάλμα φόρτωσης εορτολογίου:", error);
@@ -579,21 +589,3 @@ function renderPoster(data) {
   // --- Υποσέλιδο ---
   document.getElementById("footer-text").textContent = data.footer;
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  fetch("data/data1.json")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(
-          "Δεν βρέθηκε το data.json (HTTP " + response.status + ")",
-        );
-      }
-      return response.json();
-    })
-    .then((data) => renderPoster(data))
-    .catch((error) => {
-      console.error("Σφάλμα φόρτωσης δεδομένων:", error);
-      document.getElementById("days-container").textContent =
-        "Σφάλμα: δεν ήταν δυνατή η φόρτωση του προγράμματος.";
-    });
-});

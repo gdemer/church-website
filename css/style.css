@@ -184,6 +184,14 @@ nav a:hover {
    6. MAIN CONTENT / SECTIONS
    ============================ */
 main {
+    width: 100%;             /* Πιάνει όλο το πλάτος της οθόνης */
+    max-width: 100%;         /* Αφαιρεί τον περιορισμό των 1140px */
+    margin: 10px 0 0 0;      /* Μηδενίζει τα αριστερά και δεξιά περιθώρια */
+    padding: 0 15px 2rem 15px; /* Αφήνει ένα μικρό, κομψό περιθώριο 15px από τις άκρες της οθόνης */
+    box-sizing: border-box;  /* Εγγυάται ότι το padding δεν θα δημιουργήσει οριζόντιο scroll */
+}
+
+main0 {
     max-width: 1140px;   /* από 800px -- πιο πλατύ, ταιριάζει σε layout με εικόνες/grids */
     margin: 0 auto;             /* κεντράρει το main οριζόντια */
     padding: 2rem 1rem;
@@ -1383,4 +1391,17 @@ stroke='%23d8bd70' stroke-width='2' fill='none' stroke-linejoin='miter'/>\
     .news-box {
         max-height: 250px; /* Περιορίζει λίγο τα νέα στο κινητό για να μη μακραίνει πολύ η σελίδα */
     }
+}
+
+/* Χώρος για τα "Τελευταία Νέα" (μόνο σε υπολογιστή) */
+@media (min-width: 769px) {
+  .home-layout {
+    min-height: 520px !important;
+    max-height: 560px !important;
+  }
+  .news-box { min-height: 170px !important; }
+
+  /* λίγο πιο μαζεμένο ημερολόγιο */
+  .calendar-body     { padding: 8px 12px !important; }
+  .calendar-date-num { font-size: 2rem !important; margin: 2px 0 !important; }
 }

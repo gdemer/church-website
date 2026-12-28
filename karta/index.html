@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Βυζαντινή κάρτα</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <div class="frame" id="frame">
+        <!-- Το βυζαντινό πλαίσιο σχεδιάζεται εδώ από το border.js -->
+        <svg id="border" aria-hidden="true"></svg>
+
+        <div class="inner">
+          <figure class="picture" id="picture"></figure>
+          <article class="text" id="text"></article>
+        </div>
+      </div>
+    </main>
+
+    <!-- Εμφανίζεται μόνο αν ο browser δεν μπορεί να διαβάσει το content.json -->
+    <div class="loader" id="loader" hidden>
+      <p>
+        Δεν φορτώθηκε το <code>content.json</code>. Επίλεξέ το χειροκίνητα ή
+        άνοιξε τη σελίδα μέσω τοπικού server.
+      </p>
+      <input type="file" id="file" accept=".json,application/json" />
+      <p class="error" id="error"></p>
+    </div>
+
+    <script src="border.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

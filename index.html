@@ -14,6 +14,7 @@
     />
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="karta/apolytikio.css" />
   </head>
   <body>
     <div class="top-bar">
@@ -76,6 +77,24 @@
         </div>
       </details>
 
+      <details id="apolytikio" name="church-sections">
+        <summary><h2>Απολυτίκιο της ημέρας</h2></summary>
+        <div class="accordion-content">
+          <div class="byz" data-src="karta/content.json"></div>
+        </div>
+      </details>
+      <!-- 
+      <details id="apolytikio" name="church-sections">
+        <summary><h2>Απολυτίκιο της ημέρας</h2></summary>
+        <section class="apolytikio">
+          <iframe src="karta/index.html" title="Απολυτίκιο της ημέρας"></iframe>
+        </section>
+      </details>
+      <section class="apolytikio">
+        <h2>Απολυτίκιο της ημέρας</h2>
+        <iframe src="karta/index.html" title="Απολυτίκιο της ημέρας"></iframe>
+      </section>
+       -->
       <details id="schedule" name="church-sections">
         <summary><h2>Πρόγραμμα Ακολουθιών</h2></summary>
         <div class="schedule-grid" id="schedule-grid">
@@ -299,5 +318,9 @@
     </button>
 
     <script src="js/main.js" defer></script>
+    <script src="karta/border.js"></script>
+    <script src="karta/apolytikio.js"></script>
+    <script src="karta/plaisio.js"></script>
+    <!-- νέα -->
   </body>
 </html>

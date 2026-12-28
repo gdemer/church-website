@@ -1,0 +1,90 @@
+/* Όλοι οι κανόνες αρχίζουν με .byz, ώστε να μην πειράζουν την υπόλοιπη σελίδα */
+.byz {
+  --paper: #fbf1dc;  --title: #7c2019;  --ink: #241a12;
+  --gold: #c9a354;   --gold-light: #ecd593;  --gold-dark: #5e4516;
+  --red: #8f2a27;    --blue: #2f5378;   --lilac: #8d95bd;
+  --font: "EB Garamond", "Palatino Linotype", "Times New Roman", serif;
+  --b: 40px;                      /* πάχος πλαισίου, το αλλάζει η JS */
+
+  max-width: 860px;
+  margin: 16px auto;
+  padding: clamp(10px, 3vw, 36px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: center;
+  container-type: inline-size;    /* τα cqi μετρούν το πλάτος της κάρτας */
+}
+.byz-frame  { position: relative; padding: var(--b); }
+.byz-border { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.byz-inner  { position: relative; }
+.byz-picture { display: block; width: 100%; height: auto; }
+.byz-text   { padding: clamp(14px, 5cqi, 44px) clamp(4px, 2cqi, 20px); }
+
+.byz .byz-title, .byz .byz-tone, .byz .byz-hymn p {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+}
+.byz .byz-title { color: var(--title); font-weight: 500; line-height: 1.2;
+                  font-size: clamp(1.15rem, 4cqi, 2.2rem); text-wrap: balance; }
+.byz .byz-tone  { color: var(--title); font-size: clamp(1.1rem, 4cqi, 2rem);
+                  margin: .6em 0 .3em; }
+.byz .byz-hymn p { font-size: clamp(1rem, 3.1cqi, 1.6rem); line-height: 1.6; }
+.byz-line { display: block; }
+.byz-cap  { color: var(--title); font-size: 1.4em; line-height: 1; }
+.byz-rule { width: 40%; margin: 14px auto; border: 0; border-top: 2px solid var(--gold); }
+
+/* ===== Ταίριασμα με την αφίσα των Ανακοινώσεων ===== */
+.byz {
+  --paper: var(--color-parchment);
+  --title: var(--color-title-red);
+  --ink:   var(--color-navy);
+  --gold:  var(--color-accent);
+  --gold-dark: var(--color-border-ink);
+  --blue:  var(--color-primary);
+  --font:  "GFS Didot", Georgia, serif;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.byz .byz-title { font-family: "GFS Ambrosia", "GFS Didot", serif; font-weight: 700; }
+
+/* ===== Μέγεθος της κάρτας: άλλαξε εδώ το 560px ===== */
+.byz, .poster { --card-width: 480px; }
+.byz { max-width: var(--card-width); padding: 16px; }
+
+/* ===== Ανακοινώσεις: ίδιο πλαίσιο, ίδιο μέγεθος ===== */
+.poster { max-width: var(--card-width); margin: 0 auto; }
+
+.poster .poster-border {
+  /* χρώματα του πλαισίου, ίδια με του απολυτίκιου */
+  --paper: var(--color-parchment);
+  --gold: var(--color-accent);
+  --gold-light: #ecd593;
+  --gold-dark: var(--color-border-ink);
+  --red: #8f2a27;
+  --blue: var(--color-primary);
+  --lilac: #8d95bd;
+
+  margin: 16px;
+  border: 0;                /* φεύγει το παλιό πλαίσιο */
+  box-shadow: none;
+  background: var(--color-parchment);
+}
+.poster .poster-border::before { display: none; }
+.poster .poster-inner { position: relative; background: transparent; padding: 14px 12px; }
+
+/* Μικρότερα γράμματα */
+.poster .poster-header h1.line { font-size: 1.25rem; }
+.poster .poster-header h2.line { font-size: 1.05rem; }
+.poster .day-date     { font-size: 1.05rem; }
+.poster .day-feast    { font-size: 1rem; }
+.poster .service-time,
+.poster .service-desc,
+.poster .service-location,
+.poster .poster-footer .line { font-size: .95rem; }
+.poster .day-block    { margin-top: 14px; }
+.poster section       { margin-bottom: 0; }
+.poster .divider      { margin: 10px 0 4px; }
+.poster .divider-line { width: 60px; }
+.poster footer        { margin-top: 16px; }
